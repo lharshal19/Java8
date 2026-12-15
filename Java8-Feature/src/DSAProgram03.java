@@ -1,10 +1,35 @@
 
 public class DSAProgram03 {
 
+	public static void main(String[] args) {
+		
+		int[] arr = {3,2,6,5,3,7,0};
+		int target =3;
+		int search = serch(arr, target);
+		System.out.println(search);
+	}
+	public static int serch(int[] arr,int target) {
+		int left = 0;
+		int right = arr.length-1;
+		
+		while(left <= right) {
+			int mid = left + (right -left)/2;
+			if(arr[mid] == target) {
+				return mid;
+			} else if( arr[mid] < target) {
+				left = mid +1 ;
+			} else 
+				left = mid -1;
+		}
+		return -1;
+	}
+	
+	
+	
 	// Bubble Sort
 	/*Time Complexity: 
 		• Best Case: O(n) (when the list is already sorted) 
-		• Average Case: O(n²)*/
+		• Average Case: O(n²)
 	
 		public static void main(String[] args) {
 			//int[] arr = { 5, 1, 4, 2, 8 };
@@ -34,53 +59,7 @@ public class DSAProgram03 {
 			}
 		}
 		
-	//======================================
-
-	// Binary Search
-	/* Best Case - O(1) ( middle element )
-	 * Average case - O(log n)
-	 */
-
-	/*public static void main(String[] args) {
-		int[] arr = { 2, 3, 5, 7, 11, 13, 17 };
-		int target = 13;
-		System.out.println("Index of " + target + ": " + binarySearch(arr, target));
-	
-		//System.out.println("Index of " + target + ": " + binarySearch(arr, 0, arr.length - 1, target));
-	}
-	
-	//Method 1 Iterative Approach
-	public static int binarySearch(int[] arr, int target) {
-		int left = 0;
-		int right = arr.length - 1;
-	
-		while (left <= right) {
-			int mid = left + (right - left) / 2;
-			if (arr[mid] == target) {
-				return mid;
-			} else if (arr[mid] < target) {
-				left = mid + 1;
-			} else {
-				right = mid - 1;
-			}
-		}
-		return -1;
-	}
-	
-	//Method 2 Recursive Approach
-	public static int binarySearch(int[] arr, int left, int right, int target) {
-		if (left > right) {
-			return -1;
-		}
-		int mid = left + (right - left) / 2;
-		if (arr[mid] == target) {
-			return mid;
-		} else if (arr[mid] < target) {
-			return binarySearch(arr, mid + 1, right, target);
-		} else {
-			return binarySearch(arr, left, mid - 1, target);
-		}
-	}*/
+	*/
 
 	//==========================
 	/*

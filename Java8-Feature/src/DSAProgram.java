@@ -51,7 +51,7 @@ public class DSAProgram {
 			System.out.println("Anagram");
 
 		//Method 3
-		Map<Character, Integer> map = new HashMap();
+		Map<Character, Integer> map = new HashMap<Character, Integer>();
 		for (char ch : str1.toCharArray()) {
 			map.put(ch, map.getOrDefault(ch, 0) + 1);
 		}
@@ -68,8 +68,6 @@ public class DSAProgram {
 		System.out.print(map.isEmpty() ? "Anagram" : "Not Anagram");
 
 	}
-
-	
 
 	//======================
 
@@ -92,9 +90,18 @@ public class DSAProgram {
 		}*/
 
 	//==========================
+	/*
 	//check whether the given input string is a palindrome
-	/*public static void main(String[] args) {
+	public static void main(String[] args) {
 		String str1 = "rotator";
+		
+		StringBuffer sb = new StringBuffer(str1);
+		StringBuffer reverse = sb.reverse();
+		System.out.println(reverse);
+		
+		if (str1.equals(reverse.toString()))
+			System.out.println("palindrom");
+		
 		String revstr = reverseString(str1); //revstr=reverse string
 		if (str1.equals(revstr)) {
 			System.out.println("The string" + str1 + " is a Palindrome String.");
@@ -126,6 +133,7 @@ public class DSAProgram {
 			}
 			left++;
 			right--;
+			
 		}
 		return true;
 	}
@@ -134,28 +142,26 @@ public class DSAProgram {
 	//======================
 	//check String object condition
 	/*public static void main(String[] args) {
-		String str1 = "scaler";                          //Line1
-		String str2 = new String("scaler");      //Line2
-		String str3 = str2.intern();                                       //Line 3
+		String str1 = "scaler"; //Line1
+		String str2 = new String("scaler"); //Line2
+		String str3 = str2.intern(); //Line 3
 		System.out.println(str1 == str2);
-		System.out.println(str1 == str3); //retrieve object from heap memory
-		
-		
-	} */
+		System.out.println("str1 == str3 : " + (str1 == str3)); //retrieve object from heap memory
+	}*/
 
 	//======================
 	//Given a string find out duplicate character and its count 
 	/*public static void main(String[] args) {
 		String input = "programmingggggg";
 		findDuplicates(input);
-	} 
+	}
 	
 	//Method 1 using HashMap O(n)
 	public static void findDuplicates(String str) {
 		Map<Character, Integer> map = new HashMap<>();
 		char[] charArray = str.toCharArray();
 		for (char c : charArray) {
-			map.put(c, map.getOrDefault(c,0) + 1);
+			map.put(c, map.getOrDefault(c, 0) + 1);
 		}
 	
 		System.out.println("Duplicate characters and their counts:");
@@ -164,7 +170,8 @@ public class DSAProgram {
 				System.out.println(entry.getKey() + ": " + entry.getValue());
 			}
 		}
-		map.entrySet().stream().forEach(System.out::println);
+		System.out.println("========");
+		map.entrySet().stream().filter(i -> i.getValue() > 1).forEach(System.out::println);
 	}*/
 
 	//===================
@@ -183,12 +190,11 @@ public class DSAProgram {
 		System.out.println();
 		System.out.print("Fibonacci Series: ");
 		for (int i = 0; i < n; i++) {
-			System.out.print(fibonacci(i)+" "); 
-		}		
-		
+			System.out.print(fibonacci(i) + " ");
+		}
 	}
 	
-	// Time Complexity is O(2^n)
+	// Time Complexity is O(n^2)
 	public static int fibonacci(int n) {
 		if (n <= 1) {
 			return n; // Base cases
@@ -198,29 +204,56 @@ public class DSAProgram {
 
 	//========================
 	//Find second largest number in an array?
-	/*	public static void main(String[] args) {
+	/*public static void main(String[] args) {
 	
-			int[] array = { 3, 5, 1, 4, 2 };
-			int largest = 0;
-			int secondLargest = 0;
-			for (int num : array) {
-				if (num > largest) {
-					secondLargest = largest;
-					largest = num;
-				} else if (num > secondLargest && num != largest) {
-					secondLargest = num;
-				}
+		int[] array = { 3, 5, 1, 4, 2 };
+		int largest = 0;
+		int secondLargest = 0;
+		for (int num : array) {
+			if (num > largest) {
+				secondLargest = largest;
+				largest = num;
+			} else if (num > secondLargest && num != largest) {
+				secondLargest = num;
 			}
-			System.out.println(largest);
-			System.out.println(secondLargest);
+		}
+		System.out.println(largest);
+		System.out.println(secondLargest);
 	
-			//Method 2
-			int secodMax = Arrays.stream(array).boxed().distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst()
-					.orElseThrow(() -> new IllegalArgumentException("No second largest element found."));
-			System.out.println("Second maximum : " + secodMax);
+		//Method 2
+		int secodMax = Arrays.stream(array).boxed().distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst()
+				.orElseThrow(() -> new IllegalArgumentException("No second largest element found."));
+		System.out.println("Second maximum : " + secodMax);
 	
-		}*/
-
+		System.out.println("----");
+	
+		// Method 3
+		int secondMax = Arrays.stream(array).boxed().distinct().sorted(Comparator.reverseOrder()).limit(2)
+				.collect(Collectors.collectingAndThen(Collectors.toList(), list -> {
+					if (list.size() < 2)
+						throw new IllegalArgumentException("No second largest element found.");
+					return list.get(1);
+				}));
+	
+		System.out.println("secondMax : " + secondMax);
+	
+		System.out.println("=======");
+		//Method 4
+		TreeSet<Integer> values = new TreeSet<>();
+		for (int n : array) {
+			values.add(n);
+		}
+	
+		if (values.size() < 2) {
+			throw new IllegalArgumentException("No second largest element found.");
+		}
+	
+		int sMax = values.lower(values.last());
+		int sMax1 = values.lower(4);
+		System.out.println(sMax);
+	
+	}
+	*/
 	//================================
 
 	//  select salary from employees order by salary desc limit 1 offset 1;
@@ -228,8 +261,8 @@ public class DSAProgram {
 	//=========================
 	//Rotates the array to the right by n positions.
 	/* Time Complexity is O(n)  */
-
-	/*public static void main(String[] args) {
+	/*
+	public static void main(String[] args) {
 		int[] array = { 1, 2, 3, 4, 5, 6, 7 };
 		System.out.println("Original Array: " + Arrays.toString(array));
 		int n = 2;
@@ -255,7 +288,8 @@ public class DSAProgram {
 		int[] array2 = IntStream.range(0, 5).toArray();
 		System.out.println(Arrays.toString(array2));
 	
-		int[] rotateArray3 = IntStream.range(0, length2).map(i -> arr[(length2 - k + i) % length2]).toArray();
+		int[] rotateArray3 = IntStream.range(0, length2)
+				.map(i -> arr[(length2 - k + i) % length2]).toArray();
 		System.out.println(Arrays.toString(rotateArray3));
 	
 	}
@@ -268,8 +302,7 @@ public class DSAProgram {
 			start++;
 			end--;
 		}
-	}
-	*/
+	} */
 
 	//========================
 	//Move all 1's in an array to the right
@@ -525,6 +558,10 @@ public class DSAProgram {
 		String compressed = compressString(input);
 		System.out.println("Input: " + input);
 		System.out.println("Output: " + compressed);
+	
+		String string = input.chars().sorted()
+				.collect(StringBuffer::new, StringBuffer::appendCodePoint, StringBuffer::append).toString();
+		System.out.println("ss " + string);
 	}
 	
 	public static String compressString(String str) {
@@ -552,7 +589,7 @@ public class DSAProgram {
 		int[] arr = { 4, 3, 2, 7, 8, 2, 3, 1 };
 		Arrays.sort(arr); // Sort the array
 		System.out.println("-----------");
-		
+	
 		//method 2 - O(nlogn)
 		for (int i = 1; i < arr.length; i++) {
 			if (arr[i] == arr[i - 1]) {
@@ -565,7 +602,12 @@ public class DSAProgram {
 				.collect(Collectors.groupingBy(e -> e, Collectors.counting())).entrySet().stream()
 				.filter(entry -> entry.getValue() > 1).map(Map.Entry::getKey).collect(Collectors.toList());
 	
-		System.out.println("Duplicate elements: " + duplicates);
+		
+		System.out.println("collect " +collect);
+		
+		
+		
+		System.out.println("Duplicate elements: -> " + duplicates);
 	
 		System.out.println("-----------");
 		// method 4 - O(n)
@@ -786,23 +828,29 @@ public class DSAProgram {
 				count++;
 			}
 		}
-		//	        System.out.println(str.);
-	
+		System.out.println("========");
+		
+		str.chars().mapToObj(c->(char)c).filter(c->"aeiouAEIOU".indexOf(c)!=-1).forEach(System.out::print);
+		
+		System.out.println("========");
+		
 		//Method 2
 		long count2 = str.chars().mapToObj(c -> (char) c).filter(c -> "aeiouAEIOU".indexOf(c) != -1).count();
 		System.out.println(count2);
-		long count3 = str.chars().mapToObj(c -> Character.valueOf((char)c)).filter(c -> "aeiouAEIOU".indexOf(c) != -1).count();
+		long count3 = str.chars().mapToObj(c -> Character.valueOf((char) c)).filter(c -> "aeiouAEIOU".indexOf(c) != -1)
+				.count();
 		System.out.println(count3);
 	
 		//-------------------------
 	
 		String input = "example string with vowels";
 	
-		Map<Character, Integer> vowelCountMap = input.chars()
-		    .mapToObj(ch -> (char) ch).peek(i->System.out.println(i+" : "+"aeiouAEIOU".indexOf(i)))
-		    .filter(ch -> "aeiouAEIOU".indexOf(ch) != -1)// Filter only vowels
-		    .collect(Collectors.groupingBy(Function.identity(), Collectors.collectingAndThen(Collectors.counting(), Long::intValue)));
-			//.collect(Collectors.groupingBy(Function.identity(),   Collectors.summingInt(v -> 1)));
+		Map<Character, Integer> vowelCountMap = input.chars().mapToObj(ch -> (char) ch)
+				.peek(i -> System.out.println(i + " : " + "aeiouAEIOU".indexOf(i)))
+				.filter(ch -> "aeiouAEIOU".indexOf(ch) != -1)// Filter only vowels
+				.collect(Collectors.groupingBy(Function.identity(),
+						Collectors.collectingAndThen(Collectors.counting(), Long::intValue)));
+		//.collect(Collectors.groupingBy(Function.identity(),   Collectors.summingInt(v -> 1)));
 	
 		System.out.println(vowelCountMap);
 	}*/
@@ -915,7 +963,7 @@ public class DSAProgram {
 	/*public static void main(String[] args) {
 		String s = "babad";
 		System.out.println(longestPalindrome(s)); // Output: "bab" or "aba"
-		
+		System.out.println("======================");
 		System.out.println(longestPalindrome2(s));
 	}
 	
@@ -1020,6 +1068,56 @@ public class DSAProgram {
 		System.out.println("Consonants: " + consonants);
 	}*/
 
+	//======================================
+
+	// Binary Search
+	/* Best Case - O(1) ( middle element )
+	 * Average case - O(log n)
+	 */
+
+	/*public static void main(String[] args) {
+		int[] arr = { 2, 3, 5, 7, 11, 13, 17 };
+		int target = 13;
+		System.out.println("Index of " + target + ": " + binarySearch(arr, target));
+	
+		//System.out.println("Index of " + target + ": " + binarySearch(arr, 0, arr.length - 1, target));
+	}
+	
+	//Method 1 Iterative Approach
+	public static int binarySearch(int[] arr, int target) {
+		int left = 0;
+		int right = arr.length - 1;
+	
+		while (left <= right) {
+			int mid = left + (right - left) / 2;
+			if (arr[mid] == target) {
+				return mid;
+			} else if (arr[mid] < target) {
+				left = mid + 1;
+			} else {
+				right = mid - 1;
+			}
+		}
+		return -1;
+	}
+	
+	//Method 2 Recursive Approach
+	public static int binarySearch(int[] arr, int left, int right, int target) {
+		if (left > right) {
+			return -1;
+		}
+		int mid = left + (right - left) / 2;
+		if (arr[mid] == target) {
+			return mid;
+		} else if (arr[mid] < target) {
+			return binarySearch(arr, mid + 1, right, target);
+		} else {
+			return binarySearch(arr, left, mid - 1, target);
+		}
+	}*/
+
+	// ===========================
+
 }
 
 //Check two strings Anagram or not
@@ -1063,7 +1161,7 @@ outout = {2,4,5,1,5,3}*/
 //Array consists of integers and special characters, sum only integers
 //Find the longest palindromic substring.
 //Count vowels and consonants in a string.
-//
+//Binary Search
 //
 //
 //
