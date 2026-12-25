@@ -27,11 +27,11 @@ public class Example1 {
 		
 		//list.stream().flatMap(li ->li.stream());
 		
-		Stream<Object> flatMap = list.stream().flatMap(li -> li.stream());
+		Stream<Integer> flatMap = list.stream().flatMap(li -> li.stream());
 		
 		//List<Object> newList = flatMap.collect(Collectors.toList());
 		
-		System.out.println(flatMap.collect(Collectors.toList()));
+		System.out.println(flatMap.filter(i->i<20).collect(Collectors.toList()));
 		
 		
 	}

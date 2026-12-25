@@ -25,7 +25,7 @@ public class Example2 {
 				System.out.println(y[0]+" "+y[1]);
 			});
 		});
-		
+		System.out.println("===========");
 		Stream<Stream<String[]>> data4 = data3;
 				
 		List<String[]> finalData = data4.flatMap(x ->x).collect(Collectors.toList());
