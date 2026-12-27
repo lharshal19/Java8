@@ -192,12 +192,110 @@ For Java/Spring Boot interviews, don't just memorize definitions. Be prepared to
 Top 50 Java Backend Debugging & Production Scenario Questions (3–10 YOE)
 
 1. API is slow in production — where do you start debugging?
+"I start by measuring, not guessing. First I check the scope: is it one endpoint or all of them, and when did it start? 
+Then I look at p95 and p99 latency, and check whether there was a recent deployment or traffic spike. 
+Next I use a distributed trace to see where the time goes: the database, an external call or our own code. 
+In my experience it's often the database, so I check slow queries early. 
+I mitigate first, for example with a rollback, then fix the root cause."
+
+Steps:
+Scope: one endpoint or all? One instance or all? Constant or only at peak?
+What changed: deployment, configuration, traffic or data growth. If a release caused it, roll back.
+Metrics: latency, traffic, errors, CPU, memory, GC pauses, and thread and connection pools.
+Trace: follow one slow request to find the slowest part.
+Go deeper into that part, using the table below.
+Fix and verify: compare p95 before and after, then add an alert.
+
+What you see						Likely cause								What to check
+Slow database calls					Missing index, N+1 queries, locks			Slow query log, EXPLAIN
+Threads waiting for a connection	Pool exhausted, long transactions			HikariCP active and pending counts
+High CPU							Inefficient code, loops, heavy GC			Profiler (JFR), thread dumps
+Long GC pauses						Memory leak, heap too small					GC logs, heap dump
+Low CPU but slow					Waiting on I/O or locks						Several thread dumps, a few seconds apart
+Slow external call					Dependency problem							Trace, timeouts, circuit breaker
+
 2. High CPU usage after deployment — what will you check?
+
 3. Memory usage keeps increasing — possible causes?
+"First I check whether it's really a leak. 
+Heap normally rises and falls with garbage collection, so I look at the level after a full or old-generation GC. 
+If that keeps rising, objects are being retained. 
+The usual causes are unbounded caches, static collections, uncleared ThreadLocals, and unclosed resources. 
+If the heap is stable but process memory grows, I look outside the heap: metaspace, threads or direct buffers. 
+I confirm heap leaks by comparing heap dumps in Eclipse MAT."
+
+Heap causes:
+
+Cause										Fix
+Cache or Map with no limit					Use Caffeine with a max size and expiry
+Static collections that only grow			Remove entries, or avoid static state
+ThreadLocal not cleared in a thread pool	Call remove() in finally
+Listeners or callbacks never unregistered	Unregister them when finished
+Unclosed streams or connections				Use try-with-resources
+Unbounded executor queue					Use a bounded queue and a rejection policy
+Loading huge result sets					Use pagination or streaming
+Mutable or incorrect equals/hashCode keys	Use immutable keys, such as records
+
+Outside the heap:
+Metaspace: class loader leaks, or too many generated classes
+Threads: new threads or pools created per request, each with its own stack
+Direct buffers: NIO or Netty buffers not released
+
 4. How do you identify memory leaks in Java?
+I identify a leak in three steps. First, I confirm it by checking whether heap usage after full GC keeps rising. Second, 
+I take two or three heap dumps over time and compare them in Eclipse MAT to see which objects keep growing. 
+Third, I use 'Path to GC Roots' to find what is still holding them, which leads me to the code. 
+After the fix, I run a load test to check that memory stays flat.
+
 5. How do you analyze heap dump?
+I open the dump in Eclipse MAT and start with the Leak Suspects report. 
+Then I sort the dominator tree by retained heap to find the objects holding the most memory. 
+For the biggest one, I check 'Path to GC Roots' to see what keeps it alive, and look at its contents to understand what the data is.
+ That usually points to a class and field in our code. If I have two dumps, I compare them to see what is growing."
+
+Steps in MAT:
+
+Open the .hprof file. For a large dump, increase MAT's own memory (-Xmx in MemoryAnalyzer.ini).
+Leak Suspects: gives a quick summary, such as "one instance of X occupies 70% of the heap". Treat it as a hint, not proof.
+Dominator tree: sort by retained heap to find the biggest memory holders.
+Histogram: shows object count and size per class. Filter by your own package name, because byte[] and String are often at the top of any dump.
+Path to GC Roots, excluding weak and soft references: shows the chain keeping the object alive.
+Inspect the contents: use "List objects → with outgoing references" to see what is stored, such as sessions or orders.
+Compare two dumps: the classes that keep growing are the real suspects.
+
 6. How do you analyze thread dump?
+I take three to five thread dumps, about 5 to 10 seconds apart, because one dump is only a snapshot. 
+Then I check for a reported deadlock, count the threads in each state, and look for many threads stuck at the same line. 
+If they're BLOCKED, I find the thread holding the lock. If they're WAITING on a connection pool, the pool is exhausted. 
+A thread that stays at the same place in every dump is the main suspect."
+
+Thread states:
+
+State				Meaning	Concern when
+RUNNABLE			Running, or waiting on socket I/O	Same stack in every dump
+BLOCKED				Waiting for a synchronized lock	Many wait for the same lock
+WAITING				Waiting with no time limit	Request threads are stuck here
+TIMED_WAITING		Waiting with a time limit	Many wait for a pool connection
+
 7. What if DB queries suddenly become slow?
+"Since it happened suddenly, I first ask what changed: a deployment, a traffic spike, data growth or a schema change. 
+Then I check whether one query is slow or all of them. 
+If it's one, I run EXPLAIN and look for a changed plan or missing index. 
+If it's all, I check locks, CPU, disk I/O and the number of connections. 
+I mitigate first, by rolling back or stopping the blocking query, then fix the root cause."
+
+One query slow or all of them?
+
+Scope					likely cause											Fix
+One query				Execution plan changed because of stale statistics		Update statistics (ANALYZE)
+						Index missing, dropped or not used						Add the index or rewrite the query
+						New code caused N+1 or a full scan						Roll back, then fix the query
+Queries on one table	Lock held by a long transaction or migration			Find the blocker, and end it if safe
+All queries				CPU, memory or disk I/O is saturated					Find the heaviest queries, move batch jobs
+						Too many connections									Fix leaks, tune the pool size
+						Backup, batch job or report running						Reschedule it, or use a read replica
+	
+	
 8. How do you identify missing indexes?
 9. How to debug connection pool exhaustion?
 10. What happens if thread pool is exhausted?
