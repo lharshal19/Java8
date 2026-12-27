@@ -4,7 +4,8 @@
 But that’s only half true. Java doesn’t leak memory like C/C++, but it can leak references and that’s enough to crash our production system.
 
 * What Is a Memory Leak?
---A memory leak is a scenario that happens when objects are no longer needed but are still referenced, so the Garbage Collector cannot reclaim them. The JVM is working correctly but our code is holding references longer than it should.
+--A memory leak is a scenario that happens when objects are no longer needed but are still referenced, 
+so the Garbage Collector cannot reclaim them. The JVM is working correctly but our code is holding references longer than it should.
 
 * Common Causes in Spring Boot Applications *
  -Unbounded caches
@@ -124,31 +125,64 @@ This shows what is preventing memory from being reclaimed.
 TCS Walk-In Interview – Java + Spring Boot Questions Asked
 Recently attended a TCS Walk-In interview for a Java/Spring Boot role. Sharing the questions I was asked to help others preparing for similar interviews.
 ☕ Core Java
-1️⃣ String s1 = "abc";
-String s2 = new String("abc");
-👉 What will s1 == s2 return? What about s1.equals(s2)?
-👉 Where will s1 and s2 be stored?
-2️⃣ Using Java Streams, count the occurrence of each character and print only characters whose count is greater than 1.
-🧩 DSA
-3️⃣ Check whether two strings are anagrams.
-4️⃣ Given an Employee list, group employees by department and find the employee with the highest salary in each department.
-5️⃣ Find the second-highest salary in each department using Java Streams.
+------------
+1️	String s1 = "abc";
+	String s2 = new String("abc");
+ 	What will s1 == s2 return? What about s1.equals(s2)?
+	Where will s1 and s2 be stored?
+	
+2️	Using Java Streams, count the occurrence of each character and print only characters whose count is greater than 1.
+	
+	DSA
+	----
+3️	Check whether two strings are anagrams.
+4️	Given an Employee list, group employees by department and find the employee with the highest salary in each department.
+5️	Find the second-highest salary in each department using Java Streams.
+
 🌱 Spring Boot
-6️⃣ How would you secure a REST API?
-7️⃣ What annotations would you use for REST API security?
-8️⃣ Difference between @Controller and @RestController.
-9️⃣ How do you return JSON from a @Controller?
-🔟 How would you implement global exception handling in Spring Boot?
-1️⃣1️⃣ What is @Transactional and why is it used?
+-----------------
+6️	How would you secure a REST API?
+	=> we secured our REST APIs with Spring Security and JWT. 
+	When a user logs in, they get a short-lived access token and send it in the Authorization header with every request.
+	A security filter validates the token before the request reaches the controller.
+	We use @PreAuthorize for role-based access, and we also check that users can access only their own data. 
+	We validate requests with @Valid, and everything runs over HTTPS.
+	
+7️	What annotations would you use for REST API security?
+	I use @EnableWebSecurity and @EnableMethodSecurity to set up security, 
+	@PreAuthorize for role and ownership checks on methods, 
+	@AuthenticationPrincipal to get the logged-in user, and @Valid to validate the request body."
+
+Annotation	Purpose
+@EnableWebSecurity	Enables Spring Security's web support, used on the config class
+@EnableMethodSecurity	Turns on method-level annotations such as @PreAuthorize
+@PreAuthorize	Checks access before the method runs
+@PostAuthorize	Checks access after it runs, using the returned object
+@Secured	Simple role check, without expressions
+@RolesAllowed	Similar to @Secured, but a Jakarta standard
+@AuthenticationPrincipal	Injects the current user into a controller method
+@Valid	Triggers validation of the request body
+@CrossOrigin	Sets which origins can call the API from a browser
+
+8️	Difference between @Controller and @RestController.
+9	How do you return JSON from a @Controller?
+10	How would you implement global exception handling in Spring Boot?
+11	What is @Transactional and why is it used?
+
 ☁️ Microservices
-1️⃣2️⃣ What is throttling in microservices?
-1️⃣3️⃣ Why is throttling required in a microservices architecture?
-1️⃣4️⃣ How would you implement rate limiting/throttling for an API?
+-----------------
+1️2	What is throttling in microservices?
+13	Why is throttling required in a microservices architecture?
+1️4  How would you implement rate limiting/throttling for an API?
+
 🚀 DevOps / Release
-1️⃣5️⃣ What is a release cycle?
-1️⃣6️⃣ Have you been involved in application deployment?
+---------------------
+15	What is a release cycle?
+16	Have you been involved in application deployment?
+
 📚 API Documentation
-1️⃣7️⃣ What API documentation tools have you used?
+----------------------
+17	What API documentation tools have you used?
 💡 The interview focused on a mix of Core Java, DSA, Java Streams, Spring Boot, Microservices and real-world development experience.
 For Java/Spring Boot interviews, don't just memorize definitions. Be prepared to write code and explain why your approach works.
 
