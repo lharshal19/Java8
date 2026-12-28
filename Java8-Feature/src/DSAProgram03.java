@@ -1,31 +1,42 @@
+import java.util.Comparator;
+import java.util.TreeSet;
 
 public class DSAProgram03 {
 
-	public static void main(String[] args) {
-		
-		int[] arr = {3,2,6,5,3,7,0};
-		int target =3;
-		int search = serch(arr, target);
-		System.out.println(search);
+	/*public static void main(String[] args) {
+	
+		TreeSet t = new TreeSet(new MyComparator());
+		t.add(10);
+		t.add(5);
+		t.add(20);
+		t.add(15);
+	
+		System.out.println(t); // [20, 15, 10, 5]
+	
 	}
-	public static int serch(int[] arr,int target) {
-		int left = 0;
-		int right = arr.length-1;
-		
-		while(left <= right) {
-			int mid = left + (right -left)/2;
-			if(arr[mid] == target) {
-				return mid;
-			} else if( arr[mid] < target) {
-				left = mid +1 ;
-			} else 
-				left = mid -1;
-		}
-		return -1;
 	}
 	
+	class MyComparator implements Comparator {
+	@Override
+	public int compare(Object o1, Object o2) {
+		return Integer.compare((Integer) o2, (Integer) o1);
+	}
+	}
 	
-	
+	class MyComparator implements Comparator {
+	@Override
+	public int compare(Object o1,Object o2) {
+		Integer i1 =(Integer)o1;
+		Integer i2 =(Integer)o2;
+		return i1.compareTo(i2);
+	}
+	}
+	*/
+
+	//==============================
+
+	//===========================         
+
 	// Bubble Sort
 	/*Time Complexity: 
 		• Best Case: O(n) (when the list is already sorted) 

@@ -356,6 +356,48 @@ Follow-ups:
 2. Java & Spring Boot
 • How does HashMap handle collisions internally?
 • Two requests update the same DB record simultaneously — how would you handle the race condition?
+This is the lost update problem: both requests read the same value, and the second write overwrites the first. 
+If conflicts are rare, I use optimistic locking with @Version, so the second update fails and I retry it or return 409. 
+If conflicts are frequent, I use pessimistic locking, which is SELECT FOR UPDATE. 
+For simple changes such as reducing stock, I prefer a single atomic update query."
+
+The problem: stock is 10. Requests A and B both read 10, and each saves 9. Two items are sold, but stock shows 9 instead of 8.
+
+1. Optimistic locking (conflicts are rare)
+
+@Entity
+public class Product {
+    @Id private Long id;
+    private int stock;
+    @Version private Long version;
+}
+
+Hibernate runs UPDATE ... SET version = 6 WHERE id = 1 AND version = 5. 
+If another request has already changed the version, 0 rows are updated and Spring throws ObjectOptimisticLockingFailureException.
+
+2. Pessimistic locking (conflicts are frequent)
+
+@Lock(LockModeType.PESSIMISTIC_WRITE)
+@Query("select p from Product p where p.id = :id")
+Optional<Product> findByIdForUpdate(@Param("id") Long id);
+
+The second request waits until the first transaction finishes. 
+Call it inside @Transactional, and keep the transaction short.
+
+3. Atomic update (simple counters or stock)
+
+@Modifying
+@Query("update Product p set p.stock = p.stock - :qty where p.id = :id and p.stock >= :qty")
+int reduceStock(@Param("id") Long id, @Param("qty") int qty);
+
+This also needs a transaction. If it returns 0, there isn't enough stock (or the product doesn't exist).
+
+Approach			Best for						Drawback
+Optimistic			Mostly reads, user edits		Needs retry or conflict handling
+Pessimistic			High contention, critical data	Requests wait, deadlocks are possible
+Atomic update		Counters, stock, balances		Only suits simple logic
+
+
 • An API's latency suddenly increases from 200ms to 5 seconds. How would you debug it?
 
 3. SQL & Database
@@ -478,40 +520,44 @@ Top 50 Java Backend Debugging & Production Scenario Questions (3–10 YOE)
 
  Mastercard SDE-2 (Java Backend) Questions
 🧩 DSA
-1️⃣ Longest Subarray with Sum = K – Prefix Sum + HashMap (O(n))
- 2️⃣ Merge Overlapping Intervals – Sorting + Merging (O(n log n))
- 3️⃣ Design LRU Cache – HashMap + Doubly Linked List (O(1) per op)
+1️ Longest Subarray with Sum = K – Prefix Sum + HashMap (O(n))
+2️ Merge Overlapping Intervals – Sorting + Merging (O(n log n))
+3️ Design LRU Cache – HashMap + Doubly Linked List (O(1) per op)
+
 ☕ Core Java & Object-Oriented Concepts
-4️⃣ Difference between interface and abstract class (with Java 8 default/static methods).
- 5️⃣ Explain Java Memory Model, Heap vs Stack, and Garbage Collection process.
- 6️⃣ Difference between String, StringBuilder, and StringBuffer.
- 7️⃣ Explain equals() and hashCode() contract with a real-world example.
- 8️⃣ What are functional interfaces and lambdas in Java 8?
- 9️⃣ Difference between Runnable, Callable, and Future in multithreading.
- 🔟 Explain how synchronization and locks work in Java.
+4️ Difference between interface and abstract class (with Java 8 default/static methods).
+5️ Explain Java Memory Model, Heap vs Stack, and Garbage Collection process.
+6️ Difference between String, StringBuilder, and StringBuffer.
+7️ Explain equals() and hashCode() contract with a real-world example.
+8️ What are functional interfaces and lambdas in Java 8?
+9️ Difference between Runnable, Callable, and Future in multithreading.
+10 Explain how synchronization and locks work in Java.
+
 🌱 Spring Boot / Microservices
-1️⃣1️⃣ What is the Spring Boot autoconfiguration mechanism?
- 1️⃣2️⃣ Difference between @Component, @Service, @Repository, and @Controller.
- 1️⃣3️⃣ How do you secure REST APIs in Spring (JWT/OAuth2)?
- 1️⃣4️⃣ Explain Spring Boot Actuator and its use in monitoring.
- 1️⃣5️⃣ How do you implement Exception Handling in REST APIs (using @ControllerAdvice)?
- 1️⃣6️⃣ Explain the Bean lifecycle in Spring and the role of @PostConstruct/@PreDestroy.
- 1️⃣7️⃣ How does Spring Dependency Injection work under the hood?
- 1️⃣8️⃣ How do you handle circular dependencies in Spring Boot?
+1️1 What is the Spring Boot autoconfiguration mechanism?
+1️2️ Difference between @Component, @Service, @Repository, and @Controller.
+1️3️ How do you secure REST APIs in Spring (JWT/OAuth2)?
+1️4️ Explain Spring Boot Actuator and its use in monitoring.
+1️5️ How do you implement Exception Handling in REST APIs (using @ControllerAdvice)?
+1️6️ Explain the Bean lifecycle in Spring and the role of @PostConstruct/@PreDestroy.
+1️7️ How does Spring Dependency Injection work under the hood?
+1️8️ How do you handle circular dependencies in Spring Boot?
+
 🧱 System Design & Architecture
-1️⃣9️⃣ Design a Payment Processing System handling millions of transactions per second.
- 2️⃣0️⃣ How do you ensure idempotency in APIs (important for payments)?
- 2️⃣1️⃣ What’s the difference between monolithic and microservices architectures?
- 2️⃣2️⃣ Explain API Gateway and its responsibilities.
- 2️⃣3️⃣ How do you achieve fault tolerance, retry mechanisms, and circuit breakers?
- 2️⃣4️⃣ Explain event-driven architecture with Kafka or similar.
- 2️⃣5️⃣ What is horizontal vs vertical scaling, and when to use each?
+1️9️ Design a Payment Processing System handling millions of transactions per second.
+2️0️ How do you ensure idempotency in APIs (important for payments)?
+2️1️ What’s the difference between monolithic and microservices architectures?
+2️2️ Explain API Gateway and its responsibilities.
+2️3️ How do you achieve fault tolerance, retry mechanisms, and circuit breakers?
+2️4️ Explain event-driven architecture with Kafka or similar.
+2️5️ What is horizontal vs vertical scaling, and when to use each?
+
 🗃️ Database & Transactions
-2️⃣6️⃣ Explain ACID properties in relational databases.
- 2️⃣7️⃣ What are indexes and how do they improve query performance?
- 2️⃣8️⃣ How do you handle concurrent updates (e.g., using optimistic/pessimistic locking)?
- 2️⃣9️⃣ Difference between SQL and NoSQL databases; when to choose each.
- 3️⃣0️⃣ How do you detect and resolve deadlocks or performance bottlenecks?
+2️6️ Explain ACID properties in relational databases.
+2️7️ What are indexes and how do they improve query performance?
+2️8️ How do you handle concurrent updates (e.g., using optimistic/pessimistic locking)?
+2️9️ Difference between SQL and NoSQL databases; when to choose each.
+3️0️ How do you detect and resolve deadlocks or performance bottlenecks?
  
 
 ===================================

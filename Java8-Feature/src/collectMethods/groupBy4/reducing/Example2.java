@@ -1,6 +1,7 @@
 package collectMethods.groupBy4.reducing;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BinaryOperator;
@@ -19,8 +20,10 @@ public class Example2 {
 		Optional<Student> output = list.stream() // Stream<Student>
 				.collect(Collectors.reducing((a, b) -> a.getAge() > b.getAge() ? a : b));
 		
-		System.out.println(output.get().getAge());
-
+		System.out.println(output. get().getAge());
+		
+		Optional<Student> max = list.stream().max(Comparator.comparing(Student::getAge));
+		System.out.println(max.get());
 	}
 
 	public static List<Student> getListOfStudents() {

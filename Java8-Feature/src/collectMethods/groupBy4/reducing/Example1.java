@@ -17,7 +17,7 @@ public class Example1 {
 		list.add("Orange");
 		list.add("Orange");
 		
-		BinaryOperator<String> binaryOperator = (a,b) -> a.concat(b);
+		BinaryOperator<String> binaryOperator = (a,b) -> a.concat(b)+" ";
 				
 		Optional<String> result = list.stream().collect(Collectors.reducing(binaryOperator));
 		

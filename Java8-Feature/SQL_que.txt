@@ -67,6 +67,11 @@ Blinkit and Zepto asked these SQL questions in their interview.
 16/ Identify the longest streak of consecutive days a customer has made a purchase.
 17/ Calculate the rolling retention rate for an app based on daily user activity.
 18/ Find duplicate rows in a table and group them by their count.
+-> SELECT name, department_id, COUNT(*) AS duplicate_count
+		FROM Employee
+		GROUP BY name, department_id
+		HAVING COUNT(*) > 1
+ORDER BY duplicate_count DESC;
 19/ Write a query to delete duplicate rows but keep the row with the earliest timestamp.
 20/ Calculate the median salary for employees grouped by department.
 21/ Identify the products that have been sold for 3 consecutive months but not for the 4th month.

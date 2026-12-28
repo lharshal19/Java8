@@ -1,12 +1,32 @@
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class StreamPrograms {
+
+	/*public static void main(String[] args) {
+
+		List<Employee> list = Arrays.asList(new Employee(101, "java", 100), new Employee(101, "java", 100),
+				new Employee(102, "php", 200), new Employee(102, "php", 200), new Employee(103, "dotnet", 300));
+
+		Map<List<Object>, Long> collect = list.stream().collect(Collectors
+				.groupingBy(e -> Arrays.asList(e.getId(), e.getName(), e.getSalary()), Collectors.counting()));
+		System.out.println(collect);
+		Stream<List<Object>> map = collect.entrySet().stream().filter(e -> e.getValue() > 1).map(Map.Entry::getKey);
+		System.out.println(map);
+		Collection<Integer> list2 = map.map(e -> (Integer) e.get(0)).collect(Collectors.toList());
+		System.out.println(list2);
+
+	}*/
+	
+	//================================
 
 	/*public static void main(String[] args) {
 	
@@ -392,8 +412,7 @@ public class StreamPrograms {
 		this.name = name;
 		this.salary = salary;
 	}*/
-	
-	
+
 }
 //Sort a list of strings by length
 //Partition a list of integers into even and odd numbers.

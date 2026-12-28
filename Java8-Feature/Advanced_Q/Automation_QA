@@ -1,30 +1,30 @@
 TestNG Cheat Sheet: Annotations and Attributes Made Simple.
 
-Want better control over your test execution? Here’s a quick breakdown of TestNG annotations and attributes to supercharge your testing:
+Want better control over your test execution? Hereâ€™s a quick breakdown of TestNG annotations and attributes to supercharge your testing:
 
-🔹Core Annotations
+ðŸ”¹Core Annotations
 
- • @BeforeSuite: Runs before all tests in a suite.
- • @BeforeClass: Runs before the first test in a class.
- • @BeforeMethod: Executes before each test method.
- • @Test: Marks a method as a test case.
- • @AfterMethod, @AfterClass, @AfterSuite: Handle post-test cleanup.
+ â€¢ @BeforeSuite: Runs before all tests in a suite.
+ â€¢ @BeforeClass: Runs before the first test in a class.
+ â€¢ @BeforeMethod: Executes before each test method.
+ â€¢ @Test: Marks a method as a test case.
+ â€¢ @AfterMethod, @AfterClass, @AfterSuite: Handle post-test cleanup.
 
-🔹Execution Control
+ðŸ”¹Execution Control
 
- • Sequential Execution: Runs tests one after another.
- • Parallel Execution: Use XML configurations for faster parallel test runs.
+ â€¢ Sequential Execution: Runs tests one after another.
+ â€¢ Parallel Execution: Use XML configurations for faster parallel test runs.
 
-🔹TestNG Attributes (Inside @Test)
+ðŸ”¹TestNG Attributes (Inside @Test)
 
- • priority: Decide the test execution order.
- • invocationCount: Repeat a test multiple times.
- • invocationTimeOut: Set a time limit for execution.
- • dependsOnMethods: Run tests in a specific sequence.
- • alwaysRun: Ensures execution even if dependencies fail.
- • enabled: Skip tests by setting it to false.
+ â€¢ priority: Decide the test execution order.
+ â€¢ invocationCount: Repeat a test multiple times.
+ â€¢ invocationTimeOut: Set a time limit for execution.
+ â€¢ dependsOnMethods: Run tests in a specific sequence.
+ â€¢ alwaysRun: Ensures execution even if dependencies fail.
+ â€¢ enabled: Skip tests by setting it to false.
 
-🔹Example:
+ðŸ”¹Example:
 
 @Test(priority = 1, invocationCount = 3, dependsOnMethods = "previousTest", alwaysRun = true, enabled = false) 
 public void testMethod() { 
@@ -94,7 +94,7 @@ TestNG:
 
 =============================
 
-💡 Commonly Asked Questions: 
+ðŸ’¡ Commonly Asked Questions: 
 1. Explain the Selenium architecture and its components. 
 2. How do you handle dynamic elements using XPath or CSS selectors? 
 3. What is your approach to building a custom automation framework? 
@@ -192,7 +192,7 @@ Synechron Interview Questions for hashtag#QA role (6+ yr exp):
 
 =======================================
 
- #HCLTech #AutomationTester Interview Questions ❓ 
+ #HCLTech #AutomationTester Interview Questions â�“ 
 
 #Round1:
 
@@ -247,7 +247,7 @@ Synechron Interview Questions for hashtag#QA role (6+ yr exp):
 
 ======================================
 
-#Capgemini QA Automation interview questions!? ❓ 
+#Capgemini QA Automation interview questions!? â�“ 
 
 1. Write a program to find duplicate elements in a string array.
 2. How would you introduce yourself briefly and effectively?
@@ -321,7 +321,7 @@ API Testing Questions:
 3. Explain the various HTTP status codes across series 1xx, 2xx, 3xx, 4xx, and 5xx.
 4. Given a JSON payload, retrieve specific nodes based on provided conditions.
 5. What are serialization and deserialization? Write code to create a POJO for handling them.
-6. Explain the API framework you’ve worked on (e.g., Cucumber BDD, TestNG). Include details about reporting, data-driven testing, etc.
+6. Explain the API framework youâ€™ve worked on (e.g., Cucumber BDD, TestNG). Include details about reporting, data-driven testing, etc.
 Code and automate a given API.
 7. If given any API for testing, what aspects will you focus on?
 
@@ -350,13 +350,13 @@ Code and automate a given API.
 
 #Deloitte - Interview Questions for QA Automation Profile
 
-✅ Technical 1
+âœ… Technical 1
 1. Common question( Intro+ project + framework architecture)
 2. Data selection in Calendar, Excel iteration then send values to text box.
 3. What are Idempotent methods? How is it relevant in RESTful web
 services domain?
 4. Based on what factors, you can decide which type of web services you
-need to use — SOAP or REST?
+need to use â€” SOAP or REST?
 5. What is Payload in terms of RESTful web services?
 6. importance of API documentation in API automation testing?
 7. Have you integrated automation testing into CI/CD pipelines before?
@@ -364,7 +364,7 @@ need to use — SOAP or REST?
 9. Jenkins and GIT
 10. Basic selenium question and sql?
 
-✅ Technical 2
+âœ… Technical 2
 
 1. Common question(Intro)
 2. Java(Collection Questions only)
@@ -373,7 +373,7 @@ need to use — SOAP or REST?
 5. Does finally {} block always run?
 6. Automate one page (Login-Add to cart Assert-logout-Reporting).
 
-✅ Managerial Round
+âœ… Managerial Round
 
 1. In manual testing, it takes 10 minutes, whereas in automation, it takes
 10 minutes to check a functionality, so what would be your preference? and
@@ -381,7 +381,7 @@ Why?
 2. how comfortable are you with programming languages other than Java
 Selenium?
 3. How do we identify what can be automated?
-4. Can you discuss a challenging automation project you’ve worked on and
+4. Can you discuss a challenging automation project youâ€™ve worked on and
 how you overcame obstacles?
 5. How do you stay updated with the latest trends and best practices in
 automation testing?
@@ -455,7 +455,7 @@ Scenario Based Interview Questions for Automation Tester #QA
 9)How to get data from an Excel File (Apache POI)?
 10)Difference between Bug & Defect??
 11)Difference between Assert & Verify??
-12) Write code for “Window Scrolling” ??
+12) Write code for â€œWindow Scrollingâ€� ??
 
 
 ============================================
@@ -544,57 +544,57 @@ Scenario Based Interview Questions for Automation Tester #QA
 ==========================================================
 
 #QA role
-🚀 Java & OOPs Concepts🚀
-🔹 What is the final keyword in Java?
-🔹 What is a constructor? Can we override a constructor?
-🔹 Where is a constructor used in your framework?
-🔹 What is abstraction?
-🔹 How to achieve multiple abstraction in Java?
-🔹 What is an interface?
-🔹 What is encapsulation? Where have you used it in your project?
-🔹 What is polymorphism? Where have you applied it in your framework?
-🔹 What is method overloading and method overriding? Explain both and where you used them in your framework?
-🔹 Have you used collections in your framework?
-🔹 What is the static keyword in Java?
-🔹 What is memory management in Java?
-🔹 What is garbage collection in Java?
-🔹 Difference between constructor overloading and method overloading?
-🔹 What are exceptions in Java?
-🔹 List some exceptions you faced during automation and how you handled them.
+ðŸš€ Java & OOPs ConceptsðŸš€
+ðŸ”¹ What is the final keyword in Java?
+ðŸ”¹ What is a constructor? Can we override a constructor?
+ðŸ”¹ Where is a constructor used in your framework?
+ðŸ”¹ What is abstraction?
+ðŸ”¹ How to achieve multiple abstraction in Java?
+ðŸ”¹ What is an interface?
+ðŸ”¹ What is encapsulation? Where have you used it in your project?
+ðŸ”¹ What is polymorphism? Where have you applied it in your framework?
+ðŸ”¹ What is method overloading and method overriding? Explain both and where you used them in your framework?
+ðŸ”¹ Have you used collections in your framework?
+ðŸ”¹ What is the static keyword in Java?
+ðŸ”¹ What is memory management in Java?
+ðŸ”¹ What is garbage collection in Java?
+ðŸ”¹ Difference between constructor overloading and method overloading?
+ðŸ”¹ What are exceptions in Java?
+ðŸ”¹ List some exceptions you faced during automation and how you handled them.
 
-🚀 Selenium & Web Automation🚀
+ðŸš€ Selenium & Web AutomationðŸš€
 
-🔹 How do you handle dynamic web elements?
-🔹 Write the syntax of the Select class and explain its methods.
-🔹 How do you handle iFrames?
-🔹 How do you determine whether an element is an iFrame or not?
-🔹 How do you handle mouse actions in Selenium?
-🔹 How do you handle keyboard actions in Selenium?
-🔹 How do you press the ENTER key using the Actions class? Write the syntax.
-🔹 How do you use the SHIFT key to type uppercase letters in Selenium? Write the syntax.
-🔹 How to handle dynamic elements?
-🔹 How to print all the links from a webpage? Where do you store those links?
-🔹 How to check for broken links? How would you validate each link if there are 20 links on a page?
-🔹 What is the finally block in Java?
-🔹 Difference between throw and throws?
-🔹 Difference between findElement() and findElements()?
+ðŸ”¹ How do you handle dynamic web elements?
+ðŸ”¹ Write the syntax of the Select class and explain its methods.
+ðŸ”¹ How do you handle iFrames?
+ðŸ”¹ How do you determine whether an element is an iFrame or not?
+ðŸ”¹ How do you handle mouse actions in Selenium?
+ðŸ”¹ How do you handle keyboard actions in Selenium?
+ðŸ”¹ How do you press the ENTER key using the Actions class? Write the syntax.
+ðŸ”¹ How do you use the SHIFT key to type uppercase letters in Selenium? Write the syntax.
+ðŸ”¹ How to handle dynamic elements?
+ðŸ”¹ How to print all the links from a webpage? Where do you store those links?
+ðŸ”¹ How to check for broken links? How would you validate each link if there are 20 links on a page?
+ðŸ”¹ What is the finally block in Java?
+ðŸ”¹ Difference between throw and throws?
+ðŸ”¹ Difference between findElement() and findElements()?
 
-🚀 Cucumber & TestNG🚀
-🔹 Explain your framework structure.
-🔹 How do you perform parallel execution in your framework?
-🔹 What are Cucumber options?
+ðŸš€ Cucumber & TestNGðŸš€
+ðŸ”¹ Explain your framework structure.
+ðŸ”¹ How do you perform parallel execution in your framework?
+ðŸ”¹ What are Cucumber options?
 
-🚀Git & Version Control🚀
-🔹 Which version control system are you using?
-🔹 If you join a new project, what Git commands do you use from start to end? What are the stages you follow? (Write in Notepad)
+ðŸš€Git & Version ControlðŸš€
+ðŸ”¹ Which version control system are you using?
+ðŸ”¹ If you join a new project, what Git commands do you use from start to end? What are the stages you follow? (Write in Notepad)
 
-🚀 SQL & Linux🚀
-🔹 Do you have any idea about SQL? Tell me a few queries you performed.
-🔹 Do you have any idea about Linux commands?
+ðŸš€ SQL & LinuxðŸš€
+ðŸ”¹ Do you have any idea about SQL? Tell me a few queries you performed.
+ðŸ”¹ Do you have any idea about Linux commands?
 
-🚀 Scenario-Based Questions🚀
-🔹 You have 3 frames (Frame A, Frame B, Frame C). After clicking Frame C, the application opens another tab containing a login, password, and sign-in button. Write the Selenium automation script for this scenario (in Notepad).
-🔹 If you have 20+ links on a webpage, how would you check if each link is valid?
+ðŸš€ Scenario-Based QuestionsðŸš€
+ðŸ”¹ You have 3 frames (Frame A, Frame B, Frame C). After clicking Frame C, the application opens another tab containing a login, password, and sign-in button. Write the Selenium automation script for this scenario (in Notepad).
+ðŸ”¹ If you have 20+ links on a webpage, how would you check if each link is valid?
 
 ===========================================
 
@@ -635,7 +635,7 @@ Scenario Based Interview Questions for Automation Tester #QA
 
 ===========================================
 
-🔷 Java Questions:
+ðŸ”· Java Questions:
 
 1. What are the main principles of Object-Oriented Programming (OOP)?
 2. Can you explain the difference between == and equals() in Java?
@@ -647,7 +647,7 @@ Scenario Based Interview Questions for Automation Tester #QA
 8. Can you explain the concept of finally?
 9. Why String is Immutable in Java?
 
-🔷 Selenium Questions:
+ðŸ”· Selenium Questions:
 
 1. What is Selenium, and how does it differ from other testing tools?
 2. How do you locate elements in Selenium? Can you explain the different locator strategies?
@@ -660,7 +660,7 @@ Scenario Based Interview Questions for Automation Tester #QA
 9. Can you explain how to handle dynamic web elements in Selenium?
 10. What are some common challenges you face while automating tests with Selenium?
 
-🔷 Testing Concepts:
+ðŸ”· Testing Concepts:
 
 1. What is the difference between functional and non-functional testing?
 2. Can you explain the concept of test automation frameworks?
@@ -673,7 +673,7 @@ Scenario Based Interview Questions for Automation Tester #QA
 9. How do you measure the effectiveness of your test automation?
 10. Can you explain the concept of Behavior-Driven Development (BDD)?
 
-🔷 Programming Questions:
+ðŸ”· Programming Questions:
 
 1. Write a function to reverse a string in Java.
 2. How would you implement a simple test case using JUnit/TestNG?
@@ -688,10 +688,10 @@ Scenario Based Interview Questions for Automation Tester #QA
 
 =============================================
 
-𝐖𝐡𝐚𝐭 𝐢𝐬 𝐓𝐞𝐬𝐭𝐍𝐆?
+ð��–ð��¡ð��šð��­ ð��¢ð��¬ ð��“ð��žð��¬ð��­ð���ð��†?
 TestNG (Test Next Generation) is a testing framework inspired by JUnit and NUnit but with more powerful features. 
 
-𝐖𝐡𝐲 𝐃𝐨 𝐖𝐞 𝐍𝐞𝐞𝐝 𝐓𝐞𝐬𝐭𝐍𝐆?
+ð��–ð��¡ð��² ð��ƒð��¨ ð��–ð��ž ð���ð��žð��žð��� ð��“ð��žð��¬ð��­ð���ð��†?
 - Flexible Annotations: Organize test code efficiently with annotations like @Test, @BeforeMethod, and @AfterMethod.
 - Parallel Testing: Run tests in parallel to save time, essential for large projects.
 - Data-Driven Testing: Easily test with multiple data sets using the @DataProvider annotation.
@@ -699,7 +699,7 @@ TestNG (Test Next Generation) is a testing framework inspired by JUnit and NUnit
 - Reporting: Generate detailed HTML and XML reports for better insights.
 Seamless Integration: Works well with build tools like Maven and Gradle, and supports CI/CD pipelines for continuous testing.
 
-𝐇𝐨𝐰 𝐭𝐨 𝐈𝐧𝐭𝐞𝐠𝐫𝐚𝐭𝐞 𝐓𝐞𝐬𝐭𝐍𝐆 𝐰𝐢𝐭𝐡 𝐒𝐞𝐥𝐞𝐧𝐢𝐮𝐦 𝐉𝐚𝐯𝐚?
+ð��‡ð��¨ð��° ð��­ð��¨ ð��ˆð��§ð��­ð��žð�� ð��«ð��šð��­ð��ž ð��“ð��žð��¬ð��­ð���ð��† ð��°ð��¢ð��­ð��¡ ð��’ð��žð��¥ð��žð��§ð��¢ð��®ð��¦ ð��‰ð��šð��¯ð��š?
 1. Add TestNG Dependency:
  - If your Maven Project, add the following dependency in your `pom.xml` file:
  
@@ -717,7 +717,7 @@ Seamless Integration: Works well with build tools like Maven and Gradle, and sup
  - Right-click on the test class in your IDE and choose `Run As > TestNG Test`.
  - Alternatively, create a TestNG XML file to define your test suite and run it.
 
-𝐖𝐡𝐚𝐭 𝐚𝐫𝐞 𝐭𝐡𝐞 𝐓𝐞𝐬𝐭𝐍𝐆 𝐇𝐨𝐨𝐤𝐬?
+ð��–ð��¡ð��šð��­ ð��šð��«ð��ž ð��­ð��¡ð��ž ð��“ð��žð��¬ð��­ð���ð��† ð��‡ð��¨ð��¨ð��¤ð��¬?
 TestNG hooks are special annotations that define the order in which test methods, configuration methods, and suites are executed. 
 These hooks include:
 
@@ -793,7 +793,7 @@ These hooks include:
 
 ========================================
 
- 𝗤𝗔 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝗼𝗻 𝗜𝗻𝘁𝗲𝗿𝘃𝗶𝗲𝘄 𝗤𝘂𝗲𝘀𝘁𝗶𝗼𝗻𝘀:👉
+ ð�—¤ð�—” ð�—”ð�˜‚ð�˜�ð�—¼ð�—ºð�—®ð�˜�ð�—¶ð�—¼ð�—» ð�—œð�—»ð�˜�ð�—²ð�—¿ð�˜ƒð�—¶ð�—²ð�˜„ ð�—¤ð�˜‚ð�—²ð�˜€ð�˜�ð�—¶ð�—¼ð�—»ð�˜€:ðŸ‘‰
 
 1. Can you explain the software testing life cycle (STLC) and its phases?
 2.What is the difference between verification and validation?
@@ -893,7 +893,7 @@ TestNG / JUnit with Selenium
 
 1) Provide me a brief overview of the tools and technologies you have worked on?
 2) Describe Smoke, Sanity and Regression Testing? Why do we need to use these 3? 
-3) Find me the first and last occurrence of the letter ‘a’ in amazonaanazzz with index number
+3) Find me the first and last occurrence of the letter â€˜aâ€™ in amazonaanazzz with index number
 4) How do you specify environment variables for Maven?
 5) How do you specify a property in Maven that can be overridden at build time?
 6) How will you execute methods or test cases in TestNG in a different order/your order?
@@ -918,13 +918,13 @@ TestNG / JUnit with Selenium
 
 #Interview Questions for QA Automation Profile:
 
-✅ Technical 1
+âœ… Technical 1
 1. Common question( Intro+ project + framework architecture)
 2. Data selection in Calendar, Excel iteration then send values to text box.
 3. What are Idempotent methods? How is it relevant in RESTful web
 services domain?
 4. Based on what factors, you can decide which type of web services you
-need to use — SOAP or REST?
+need to use â€” SOAP or REST?
 5. What is Payload in terms of RESTful web services?
 6. importance of API documentation in API automation testing?
 7. Have you integrated automation testing into CI/CD pipelines before?
@@ -932,7 +932,7 @@ need to use — SOAP or REST?
 9. Jenkins and GIT
 10. Basic selenium question and sql?
 
-✅ Technical 2
+âœ… Technical 2
 
 1. Common question(Intro)
 2. Java(Collection Questions only)
@@ -941,7 +941,7 @@ need to use — SOAP or REST?
 5. Does finally {} block always run?
 6. Automate one page (Login-Add to cart Assert-logout-Reporting).
 
-✅ Managerial Round
+âœ… Managerial Round
 
 1. In manual testing, it takes 10 minutes, whereas in automation, it takes
 10 minutes to check a functionality, so what would be your preference? and
@@ -949,7 +949,7 @@ Why?
 2. how comfortable are you with programming languages other than Java
 Selenium?
 3. How do we identify what can be automated?
-4. Can you discuss a challenging automation project you’ve worked on and
+4. Can you discuss a challenging automation project youâ€™ve worked on and
 how you overcame obstacles?
 5. How do you stay updated with the latest trends and best practices in
 automation testing?
@@ -978,7 +978,47 @@ automation testing?
 
 
 
+#Deloitte testing interview question 💡
 
+📌Round 1: (Technical)
+
+1. Explain about yourself and your roles and responsibilities.
+2. Write Java code to reverse a string while preserving the whitespace.
+3. Given an SQL table, find the second-largest salary of an employee.
+4. Explain the concept of joins and list the different types of joins available.
+5. What is LinkedHashMap? Explain its use.
+6. Explain black-box testing and white-box testing.
+7. What is the difference between an exception and an error?
+8. Difference between findElement and findElements.
+9. What is the difference between implicit wait and explicit wait?
+10. Write Selenium code to automate a calendar WebElement.
+11. How would you fetch the text from a text box in Selenium?
+12. How do you enter text in an alert using Selenium?
+13. What is the difference between checked and unchecked exceptions?
+14. If an XPath selects two elements on a webpage, does findElement throw an exception?
+15. Explain smoke testing and sanity testing.
+16. What are relative locators in Selenium?
+
+📌 Round 2: (Techno-Managerial)
+
+1. Explain your framework in detail.
+2. In your framework, if you have 100 pages, do you create 100 Page Objects?
+3. What is an "Element click intercepted" exception, and how do you fix it?
+4. How do you take screenshots for failed test cases only in TestNG?
+5. Explain how to connect your test cases with Azure.
+6. What is the get fetch command?
+7. In Postman, how do you delete a variable after test execution is finished?
+8. Why do you prefer using Cucumber BDD in your project?
+9. Explain dynamic binding and static binding.
+10. What is method overloading, and what is method overriding?
+11. What is the difference between Comparable and Comparator?
+12.How would you conclude that a login page is user-friendly?
+13. What are 5 points you consider when writing a good test case?
+14. Suppose a developer is not fixing a bug; how would you approach the situation?
+15. What are threads in JMeter?
+16. Can you automate captchas?
+17. In what cases would you require fluent waits?
+18. In Selenium, how would you open a new tab?
 
 
 

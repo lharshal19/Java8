@@ -15,7 +15,7 @@ public class Example3 {
 
 		BinaryOperator<Integer> binaryOperator = (a, b) -> a * b;
 
-		List<Student> list = Student.getListOfStudents();
+		List<Student> list = getListOfStudents();
 
 		Integer output = list.stream().collect(Collectors.reducing(3, Student::getAge, Integer::sum));
 		

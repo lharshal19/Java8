@@ -19,7 +19,7 @@ public class Example2 {
 		
 		Map<Double, Long> output = list.stream().collect(Collectors.groupingByConcurrent(x ->x,Collectors.counting()));
 		
-		System.out.println(output);
+		System.out.println("output : "+output);
 	}
 
 }

@@ -12,8 +12,14 @@ class Employee {
             this.salary = salary;
         }
 
+        int getId() {
+            return id;
+        }
+        String getName() {
+        	return name;
+        }
         int getSalary() {
-            return salary;
+        	return salary;
         }
 
         @Override

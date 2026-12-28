@@ -20,11 +20,11 @@ public class Example1 {
 		// java.util.stream.Collectors;
 		Map<Object, List<String>> output1 = list.stream().collect(Collectors.groupingByConcurrent(x->x));
 
-		System.out.println(output1);
+		System.out.println("output1 : " +output1);
 
 		Map<Object, List<String>> output2 = list.stream().collect(Collectors.groupingByConcurrent(x -> x.contains("O")));
 
-		System.out.println(output2);
+		System.out.println("output2 : "+output2);
 	}
 
 }

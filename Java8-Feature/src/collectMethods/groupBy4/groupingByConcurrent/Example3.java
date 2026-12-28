@@ -23,6 +23,8 @@ public class Example3 {
 
 		System.out.println(output);
 
+		output.entrySet().stream().filter(i->i.getValue()>1).forEach(System.out::println);
+		
 	}
 
 }

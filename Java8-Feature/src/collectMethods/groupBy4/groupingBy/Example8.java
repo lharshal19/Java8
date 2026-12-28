@@ -16,13 +16,13 @@ public class Example8 {
 		Map<Object, List<Student>> counting = items.stream()
 				.collect(Collectors.groupingBy(x -> x.getName()));
 
-		System.out.println(counting);
+		System.out.println("counting : "+counting);
 
 		System.out.println("--------");
 
 		Map<Integer, Set<String>> map = getListOfStudents_1().stream().collect(
 				Collectors.groupingBy(Student::getAge, Collectors.mapping(Student::getName, Collectors.toSet())));
-		System.out.println(map);
+		System.out.println("map : "+map);
 	}
 
 	public static List<Student> getListOfStudents() {

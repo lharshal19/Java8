@@ -30,10 +30,10 @@ public class Example7 {
 		list.add(new Student("Test5", 50));
 		list.add(new Student("Test3", 30));
 		list.add(new Student("Test2", 20));
-		list.add(new Student("Test4", 10));
-		list.add(new Student("Test4", 10));
+		list.add(new Student("Test6", 10));
+		list.add(new Student("Test4", 10)); 
 		list.add(new Student("Test4", 10));
 		return list;
 	}
-
+	
 }
